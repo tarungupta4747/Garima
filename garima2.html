@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Garima 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+body{
+  min-height:100vh;
+  background: linear-gradient(270deg,#ff758c,#ff7eb3,#fad0c4);
+  background-size:600% 600%;
+  animation:bgMove 15s ease infinite;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  overflow:hidden;
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.container{
+  text-align:center;
+  padding:20px;
+  width:100%;
+  max-width:420px;
+}
+h1{
+  font-size:2.2rem;
+  margin-bottom:10px;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+  100%{transform:scale(1)}
+}
+#typing{
+  min-height:60px;
+  font-size:1.1rem;
+  margin-bottom:8px;
+}
+.small-line{
+  font-size:0.85rem;
+  opacity:0.9;
+}
+.card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border-radius:20px;
+  padding:20px;
+  margin-top:15px;
+}
+button{
+  margin-top:12px;
+  padding:12px 18px;
+  border:none;
+  border-radius:30px;
+  background:#fff;
+  color:#ff4f81;
+  font-weight:600;
+  font-size:1rem;
+}
+button:active{
+  transform:scale(0.95);
+}
+#shayari{
+  margin-top:10px;
+  font-size:1rem;
+  min-height:60px;
+}
+#counter{
+  margin-top:10px;
+  font-size:0.9rem;
+}
+#secretBox{
+  display:none;
+  margin-top:15px;
+}
+input{
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  text-align:center;
+  width:80%;
+}
+#secretMsg{
+  display:none;
+  margin-top:15px;
+  font-size:1.3rem;
+  animation:fadeIn 2s forwards;
+}
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+.heart{
+  position:fixed;
+  bottom:-10px;
+  font-size:18px;
+  animation:floatUp 4s linear forwards;
+}
+@keyframes floatUp{
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+footer{
+  margin-top:20px;
+  font-size:0.8rem;
+  opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1 id="name">Garima 💖</h1>
+
+  <div id="typing"></div>
+  <div class="small-line">sab ho gya lakin yeh nhi samjha</div>
+
+  <div class="card">
+    <div id="shayari"></div>
+    <button id="nextShayari">Next ✨</button>
+
+    <div id="counter"></div>
+
+    <button id="openSecret">Secret 🤫</button>
+
+    <div id="secretBox">
+      <p>Enter Password 🔐</p>
+      <input type="password" id="pass">
+      <br>
+      <button id="checkPass">Unlock 💖</button>
+    </div>
+
+    <div id="secretMsg">I MISS YOU 🥺💖</div>
+  </div>
+
+  <footer>Made with ❤️ by <b>Tarun</b> 💖</footer>
+</div>
+
+<script>
+/* typing */
+const typingText=[
+ "Hi Garima 💕",
+ "Ye website maine khud banayi hai",
+ "Sirf tumhare liye 😌",
+ "Har second tum yaad aati ho 💖"
+];
+let tIndex=0,cIndex=0;
+function type(){
+  if(cIndex<typingText[tIndex].length){
+    document.getElementById("typing").innerHTML+=typingText[tIndex][cIndex];
+    cIndex++;
+    setTimeout(type,80);
+  }else{
+    setTimeout(()=>{
+      document.getElementById("typing").innerHTML="";
+      cIndex=0;
+      tIndex=(tIndex+1)%typingText.length;
+      type();
+    },1500);
+  }
+}
+type();
+
+/* shayari */
+const shayariList=[
+ "Tumhari muskaan meri kamzori hai 💖",
+ "Dil maanta nahi tumhare bina 🫶",
+ "Har dua me sirf tum ho 🌸",
+ "Tum ho toh sab kuch hai ✨"
+];
+let s=0;
+const shDiv=document.getElementById("shayari");
+function showShayari(){
+  shDiv.innerHTML=shayariList[s];
+}
+showShayari();
+document.getElementById("nextShayari").onclick=()=>{
+  s=(s+1)%shayariList.length;
+  showShayari();
+};
+
+/* counter */
+const start=new Date("2025-01-01");
+setInterval(()=>{
+  const now=new Date();
+  const diff=Math.floor((now-start)/1000);
+  document.getElementById("counter").innerHTML=
+   `Thinking of you since ${diff} seconds 💭`;
+},1000);
+
+/* secret */
+const secretBox=document.getElementById("secretBox");
+document.getElementById("openSecret").onclick=()=>{
+  secretBox.style.display="block";
+};
+document.getElementById("checkPass").onclick=()=>{
+  if(document.getElementById("pass").value==="07/04/2009"){
+    document.getElementById("secretMsg").style.display="block";
+    burstHearts();
+  }else{
+    alert("Wrong password 😅");
+  }
+};
+
+/* hearts */
+function burstHearts(){
+  for(let i=0;i<20;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=16+Math.random()*20+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  }
+}
+setInterval(burstHearts,5000);
+</script>
+
+</body>
+</html>
